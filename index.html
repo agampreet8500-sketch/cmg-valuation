@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chipotle equity research</title>
+<meta name="claude:search" content="Interactive equity research dashboard on Chipotle (CMG). Adjust DCF assumptions and see reverse DCF, Monte Carlo simulation, peer multiples, business model and risks. Stock pitch and valuation model in a clean pitch-book style.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14233b;--mut:#566377;--line:#cfd6df;--red:#9e2b1f;--green:#3f6b3a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1826;--card:#182438;--ink:#e7ecf3;--mut:#9fadc2;--line:#2e3d55;--red:#ee8373;--green:#93c78a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1826;--card:#182438;--ink:#e7ecf3;--mut:#9fadc2;--line:#2e3d55;--red:#ee8373;--green:#93c78a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Serif 4',Georgia,serif}
+main{max-width:980px;margin:auto;padding:24px 16px}
+h1,h2,h3,button,table,.n,label{font-family:'Libre Franklin',Arial,sans-serif}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.15rem;margin:0 0 8px}h3{font-size:.95rem;margin:14px 0 4px}
+p{max-width:75ch;margin:6px 0}.mut{color:var(--mut);font-size:.9rem}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:16px 0}
+nav button{border:0;background:none;color:var(--ink);padding:9px 12px;font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+section{background:var(--card);border-top:3px solid var(--ink);padding:18px;margin-bottom:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.n{font-size:1.5rem;font-weight:800}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.r{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;margin:10px 0;font:.82rem 'Libre Franklin',Arial}
+.track{position:relative;height:26px}.bar{position:absolute;top:4px;height:18px;background:var(--ink);opacity:.75}.px{position:absolute;top:0;bottom:-10px;width:2px;background:var(--red)}
+label{display:block;font-size:.85rem;margin:8px 0}input{width:100%;accent-color:var(--red)}
+.hist{display:flex;align-items:flex-end;gap:2px;height:130px}.hist i{flex:1;background:var(--ink)}.hist i.up{background:var(--green)}
+</style></head><body><main>
+<h1>Chipotle is a great business priced for much faster growth</h1>
+<p class="mut">NYSE: CMG. Price $37.17 at the December 24, 2026 close. Independent student research, not investment advice.</p>
+<nav role="tablist"></nav>
+
+<div data-tab="Summary">
+<section><div class="kp">
+<div><div class="n" id="kDcf"></div>base DCF per share</div>
+<div><div class="n" id="kImp"></div>yearly growth the price implies</div>
+<div><div class="n">$11.9B</div>2025 revenue, up 5.4%</div>
+<div><div class="n">$1.0B</div>cash and investments, no debt</div></div></section>
+<section><h2>Where the market price sits</h2><p class="mut">Red line is $37.17. Bars show value per share under each method.</p><div id="field"></div></section>
+<section><h2>The thesis</h2><p>Unit growth is strong and the balance sheet is clean, but margins are under pressure and the base case does not support today’s price. A more positive view needs revenue growth well above 2025’s pace plus a margin recovery.</p>
+<p><b>What would change the view:</b> comparable sales holding above 3%, restaurant margin back near 26%, or a share price closer to the DCF range.</p></section></div>
+
+<div data-tab="Business and peers">
+<section><h2>How Chipotle makes money</h2><p>It runs its own restaurants rather than franchising in the US, so it keeps the restaurant profit and also carries the food, labor and build-out costs. It had 4,042 company-owned restaurants at the end of 2025. Digital was 38.8% of food and beverage revenue in Q3 2026.</p>
+<div class="wrap"><table><tr><th>$ millions</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>Revenue</td><td>9,872</td><td>11,314</td><td>11,926</td></tr><tr><td>Operating income</td><td>1,558</td><td>1,916</td><td>1,936</td></tr><tr><td>Operating margin</td><td>15.8%</td><td>16.9%</td><td>16.2%</td></tr></table></div>
+<h3>Growth drivers</h3><p>350 to 370 openings guided for 2026, Chipotlane drive-thru pickup lanes, menu launches, the rewards program, group orders, and international expansion (Mexico, Saudi Arabia and South Korea added in Q3 2026).</p>
+<h3>Competitors</h3><p>CAVA and Sweetgreen in fast casual, Qdoba and Taco Bell in Mexican food, and McDonald’s and Starbucks for the same meal dollars.</p></section>
+<section><h2>Peer multiples</h2><div class="wrap"><table id="peers"></table></div><p class="mut">Peer figures come from third-party sites on different dates and with different methods, so treat them as approximate. Check them against FactSet or Capital IQ before presenting. Sweetgreen is excluded because its EBITDA is negative.</p></section></div>
+
+<div data-tab="Valuation">
+<section><h2>DCF: move the assumptions</h2><div id="sl"></div><p class="n" id="val"></p><div class="wrap"><table id="proj"></table></div>
+<p class="mut">Fixed: 2026E revenue $12.93B and 15.3% operating margin (estimates), 25% tax, D&amp;A 3.1% and capex 5.8% of revenue. No stock compensation add-back or working capital benefit, which makes this conservative.</p></section>
+<section><h2>Sensitivity: WACC against terminal growth</h2><div class="wrap"><table id="sens"></table></div></section>
+<section><h2>Monte Carlo: 5,000 scenarios</h2><p id="mcTxt"></p><div class="hist" id="hist"></div><p class="mut">Value per share, low to high. Green bars are above the market price. Growth, margin, WACC and terminal growth vary around your slider settings.</p></section></div>
+
+<div data-tab="Strategy and risks">
+<section><h2>Banker’s angle: use of the balance sheet</h2><p>Chipotle has no debt. At an assumed 2.0x 2026E EBITDA of about $2.4B, it could borrow about $4.8B and repurchase about 129M shares at $37.17, roughly 10% of the count. The trade-off is interest cost, less flexibility in a downturn and lease obligations that lenders would also count.</p></section>
+<section><h2>Risks</h2><div class="wrap"><table><tr><th>Risk</th><th style="text-align:left">What to watch</th></tr>
+<tr><td>Traffic</td><td style="text-align:left">Comps fell 1.7% in 2025; recovery to +2.1% in Q3 2026</td></tr>
+<tr><td>Food and wage costs</td><td style="text-align:left">Restaurant margin 23.3% in Q3 2026, down 1.2 points</td></tr>
+<tr><td>Cannibalization</td><td style="text-align:left">New openings taking sales from existing stores</td></tr>
+<tr><td>International</td><td style="text-align:left">New markets may earn lower returns</td></tr></table></div></section>
+<section><h2>Sources</h2><p class="mut">Chipotle earnings releases (SEC 8-K) for FY2025 and Q3 2026. Price, 52-week range and analyst targets: MarketBeat. Multiples: TGM Charts (MCD, Dec 14), GuruFocus (SBUX, Nov 20), FinanceCharts (YUM, YUMC). Projections and scenarios are my own assumptions.</p></section></div>
+</main>
+<script>
+const P=37.17,SH=1267.7,$=id=>document.getElementById(id),money=v=>'$'+v.toFixed(2);
+const S={g:10.5,m:17,w:9.5,t:3.5};
+function dcf(g,m,w,t,rows){g/=100;m/=100;w/=100;t/=100;let rev=12930,pv=0,f=0;for(let y=1;y<=5;y++){rev*=1+g;const mg=.153+(m-.153)*y/5;f=rev*(mg*.75+.031-.058);pv+=f/(1+w)**y;rows&&rows.push([2026+y,rev,mg,f])}return(pv+f*(1+t)/(w-t)/(1+w)**5+1000)/SH}
+let lo=0,hi=40;for(let i=0;i<60;i++){const c=(lo+hi)/2;dcf(c,17,9.5,3.5)<P?lo=c:hi=c}
+$('kDcf').textContent=money(dcf(10.5,17,9.5,3.5));$('kImp').textContent=lo.toFixed(1)+'%';
+const peers=[['McDonald’s',17.2],['Starbucks',23.1],['Yum! Brands',17.1],['Yum China',9.1]],E=2380,comp=x=>(x*E+1000)/SH;
+$('peers').innerHTML='<tr><th>Company</th><th>EV/EBITDA</th><th>Implied CMG price</th></tr>'+peers.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}x</td><td>${money(comp(p[1]))}</td></tr>`).join('')+`<tr><td><b>Peer median</b></td><td>17.2x</td><td>${money(comp(17.15))}</td></tr><tr><td><b>Chipotle today (2026E)</b></td><td>${((P*SH-1000)/E).toFixed(1)}x</td><td>${money(P)}</td></tr>`;
+$('field').innerHTML=[['52-week range',27.31,41.42],['Analyst targets',32,53],['US peer multiples',comp(17.1),comp(23.1)],['DCF bear to bull',dcf(7,15,10.5,3),dcf(14,19,9,4)]].map(r=>`<div class="r"><span>${r[0]}<br>${money(r[1])} to ${money(r[2])}</span><div class="track"><span class="bar" style="left:${r[1]/60*100}%;width:${(r[2]-r[1])/60*100}%"></span><span class="px" style="left:${P/60*100}%"></span></div></div>`).join('');
+$('sl').innerHTML=[['g','Revenue growth per year',3,25],['m','Operating margin in 2031',12,22],['w','WACC',7.5,12],['t','Terminal growth',2,4.5]].map(s=>`<label>${s[1]}: <b id="o${s[0]}"></b><input type="range" data-k="${s[0]}" min="${s[2]}" max="${s[3]}" step="0.1" value="${S[s[0]]}"></label>`).join('');
+function draw(){const{g,m,w,t}=S,rows=[],v=dcf(g,m,w,t,rows);for(const k in S)$('o'+k).textContent=S[k].toFixed(1)+'%';
+$('val').textContent=`${money(v)} per share, ${((v/P-1)*100).toFixed(0)}% against market`;$('val').style.color=v>P?'var(--green)':'var(--red)';
+$('proj').innerHTML='<tr><th>Year</th><th>Revenue ($M)</th><th>Op. margin</th><th>Free cash flow ($M)</th></tr>'+rows.map(r=>`<tr><td>${r[0]}E</td><td>${Math.round(r[1]).toLocaleString()}</td><td>${(r[2]*100).toFixed(1)}%</td><td>${Math.round(r[3]).toLocaleString()}</td></tr>`).join('');
+const d=[-1,-.5,0,.5,1];$('sens').innerHTML='<tr><th>WACC \\ growth</th>'+d.map(b=>`<th>${(t+b/2).toFixed(2)}%</th>`).join('')+'</tr>'+d.map(a=>`<tr><td>${(w+a).toFixed(1)}%</td>`+d.map(b=>`<td>${money(dcf(g,m,w+a,t+b/2))}</td>`).join('')+'</tr>').join('');
+let s=7;const u=()=>(s=(s*16807)%2147483647)/2147483647,z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.2832*u());
+const x=Array.from({length:5000},()=>dcf(g+2*z(),m+1.5*z(),w+.6*z(),t+(u()-.5)*1.5)).sort((a,b)=>a-b);
+$('mcTxt').textContent=`Median ${money(x[2500])}. 80% of outcomes fall between ${money(x[500])} and ${money(x[4500])}. ${(x.filter(a=>a>P).length/50).toFixed(1)}% are above the market price.`;
+const a=x[25],b=x[4975],step=(b-a)/36,h=Array(36).fill(0);x.forEach(q=>{const i=Math.floor((q-a)/step);if(i>=0&&i<36)h[i]++});const top=Math.max(...h);
+$('hist').innerHTML=h.map((c,i)=>`<i class="${a+i*step>P?'up':''}" style="height:${c/top*100}%" title="${money(a+i*step)}"></i>`).join('')}
+$('sl').oninput=e=>{S[e.target.dataset.k]=+e.target.value;draw()};draw();
+const tabs=[...document.querySelectorAll('[data-tab]')],nav=document.querySelector('nav');
+function show(i){tabs.forEach((el,j)=>el.hidden=i!==j);[...nav.children].forEach((el,j)=>el.setAttribute('aria-selected',i===j))}
+tabs.forEach((el,i)=>{const b=document.createElement('button');b.textContent=el.dataset.tab;b.setAttribute('role','tab');b.onclick=()=>show(i);nav.append(b)});show(0);
+</script></body></html>
